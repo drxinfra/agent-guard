@@ -188,7 +188,8 @@ def run_hook(name, payload, env=None, args=()):
             del e[k]
     e.update(env or {})
     p = subprocess.Popen([sys.executable, os.path.join(HOOKS, name)] + list(args),
-                         stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=e)
+                         stdin=subprocess.PIPE, stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=e,
+                         cwd=tempfile.gettempdir())  # a .agent-guard above the repository must not change the profile
     out, err = p.communicate(json.dumps(payload).encode("utf-8"))
     out = out.decode("utf-8")
     return p.returncode, (json.loads(out) if out.strip() else None)

@@ -1,0 +1,8 @@
+blank_issues_enabled: true
+contact_links:
+  - name: Ask in Telegram
+    url: https://t.me/drxinfra_bot
+    about: If you have no GitHub account or the question is not for everyone
+  - name: Report a vulnerability
+    url: https://github.com/drxinfra/agent-guard/security/policy
+    about: Not in a public issue

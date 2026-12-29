@@ -24,7 +24,8 @@ def run(args, payload=None, env=None):
             del e[k]
     e.update(env or {})
     p = subprocess.Popen([sys.executable, os.path.join(HOOKS, "journal.py")] + list(args), stdin=subprocess.PIPE,
-                         stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=e)
+                         stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=e,
+                         cwd=tempfile.gettempdir())  # a .agent-guard above the repository must not change the profile
     out, err = p.communicate(json.dumps(payload).encode("utf-8") if payload is not None else b"")
     return p.returncode, out.decode("utf-8"), err.decode("utf-8")
 

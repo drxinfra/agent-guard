@@ -7,6 +7,7 @@ import json
 import os
 import subprocess
 import sys
+import tempfile
 import unittest
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -30,7 +31,8 @@ def run(script, payload, env=None, raw=None):
             del e[k]
     e.update(env or {})
     p = subprocess.Popen([sys.executable, os.path.join(HOOKS, script)], stdin=subprocess.PIPE,
-                         stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=e)
+                         stdout=subprocess.PIPE, stderr=subprocess.PIPE, env=e,
+                         cwd=tempfile.gettempdir())  # a .agent-guard above the repository must not change the profile
     out, _ = p.communicate(raw if raw is not None else json.dumps(payload).encode("utf-8"))
     return p.returncode, out.decode("utf-8")
 

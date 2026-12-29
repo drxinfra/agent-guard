@@ -1,0 +1,18 @@
+name: Bug
+description: It does not work as described
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Issues are public. Remove host names, logins, tokens and other private data.
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened and what you expected
+      description: The command, the profile (prod, test) and what the hook did
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: agent-guard and Claude Code versions, OS

@@ -75,6 +75,18 @@ Without `--file` the reader looks in `CLAUDE_PLUGIN_DATA`, the fallback path and
 - Masking covers what goes to the model. Anything else that sees raw tool output (for example telemetry export, if your organization has enabled it) is out of scope.
 - The journal sees commands that finished. A command blocked or declined at the prompt is not journaled.
 
+## Works with
+
+agent-guard is not tied to any stack. If you run Directum RX, drxinfra also has:
+
+- [rxops](https://drxinfra.ru/rxops.html): skills for administrators of Directum RX: incidents, PostgreSQL, RabbitMQ, Elasticsearch, backups, updates
+- [rxkb](https://drxinfra.ru/mcp.html): public MCP server with a knowledge base of Directum RX errors, articles and calculators
+- [rxdoctor](https://drxinfra.ru/rxdoctor.html): free read-only health check of a Directum RX installation, also available to an agent over MCP
+
+## Feedback
+
+[Bug or idea](https://github.com/drxinfra/agent-guard/issues/new/choose), [contributing](.github/CONTRIBUTING.md), [vulnerability](.github/SECURITY.md).
+
 ## Development
 
 ```
