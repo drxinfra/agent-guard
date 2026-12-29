@@ -77,7 +77,7 @@ Without `--file` the reader looks in `CLAUDE_PLUGIN_DATA`, the fallback path and
 
 ## Works with
 
-agent-guard is not tied to any stack. If you run Directum RX, drxinfra also has:
+agent-guard is not tied to any stack. If you run Directum RX, drxinfra also has ([how they work together](https://drxinfra.ru/stack.html), in Russian):
 
 - [rxops](https://drxinfra.ru/rxops.html): skills for administrators of Directum RX: incidents, PostgreSQL, RabbitMQ, Elasticsearch, backups, updates
 - [rxkb](https://drxinfra.ru/mcp.html): public MCP server with a knowledge base of Directum RX errors, articles and calculators

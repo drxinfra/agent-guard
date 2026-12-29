@@ -61,7 +61,7 @@ python3 hooks/journal.py --failed --last 20 --json
 
 ## Работает вместе с
 
-agent-guard не привязан к стеку. Если вы ведёте Directum RX, у drxinfra есть ещё:
+agent-guard не привязан к стеку. Если вы ведёте Directum RX, у drxinfra есть ещё ([всё вместе на одном сбое](https://drxinfra.ru/stack.html)):
 
 - [rxops](https://drxinfra.ru/rxops.html): скилы администратора: разбор аварии, PostgreSQL, RabbitMQ, поиск, бэкапы, обновление
 - [rxkb](https://drxinfra.ru/mcp.html): MCP-сервер со справочником ошибок, статьями и калькуляторами, без установки
